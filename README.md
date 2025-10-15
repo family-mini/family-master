@@ -1,31 +1,35 @@
-# weapp-todos
+# Family Master
 
-> A simple task list wechat mini program.
+Family Master 是一款微信小程序，旨在帮助用户高效管理家庭物品，追踪保质期，并有序整理家庭资产。
 
-https://github.com/zce/weapp-todos
+## 功能介绍
 
-## Preview
+- 支持扫码添加物品（二维码）
+- 按存放位置管理物品（冰箱、橱柜等）
+- 按状态查看物品：正常、临期、过期
+- 支持物品记录的编辑、新建、关闭
+- 滑动操作快速管理物品
+- 个性化设置选项
 
-![TODOS](https://user-images.githubusercontent.com/6166576/30123852-e4558ed2-9365-11e7-87a3-4c738b337550.png)
+## 安装与运行
 
-## Related
+1. 克隆项目代码
+2. 使用微信开发者工具打开项目目录。
 
-- [zce/weapp-douban](https://github.com/zce/weapp-douban) - 微信小程序开发示例（豆瓣电影）
-- [zce/weapp-demo](https://github.com/zce/weapp-demo) - 包含开发工作流版本的豆瓣电影
-- [zce/weapp-locally](https://github.com/zce/weapp-locally) - 本地生活，本地吃喝玩乐
-- [zce/weapp-beauty](https://github.com/zce/weapp-beauty) - 基于腾讯 AI 的拍照测颜值智能应用
 
-## Contributing
+## 使用说明
 
-1. **Fork** it on GitHub!
-2. **Clone** the fork to your own machine.
-3. **Checkout** your feature branch: `git checkout -b my-awesome-feature`
-4. **Commit** your changes to your own branch: `git commit -am 'Add some feature'`
-5. **Push** your work back up to your fork: `git push -u origin my-awesome-feature`
-6. Submit a **Pull Request** so that we can review your changes.
+- 在微信开发者工具中启动小程序。
+- 通过导航访问各功能页面（扫码、新建、编辑等）。
+- 使用直观的UI组件管理家庭物品。
 
-> **NOTE**: Be sure to merge the latest from "upstream" before making a pull request!
+## 技术栈
 
-## License
+- JavaScript (ES6)
+- 微信小程序框架
+- 自定义UI组件（FirstUI）
+- WXSS 样式
 
-[MIT](LICENSE) &copy; [汪磊](https://zce.me)
+## 许可协议
+
+本项目仅供个人及学习使用。
