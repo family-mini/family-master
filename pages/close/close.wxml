@@ -1,0 +1,75 @@
+<view class="container">
+  <view class="search-container">
+    <input type="text" bindinput="searchInputEvent" placeholder="请输入物品名称"></input>
+    <icon bindtap="searchClickEvent" type="search" size="20" />
+  </view>
+
+  <block wx:if="{{ itemsData.length }}">
+    <view class="list-box">
+      <fui-swipe-action wx:for="{{itemsData}}" wx:key="index" buttons="{{buttons}}" data-index="{{index}}" bindclick="swipeActionClick">
+        <view class="list-row" bind:tap="showPopup" data-index="{{index}}">
+          <view class="item-container">
+            <image class="item-image" src="{{item.imagePath}}" mode="aspectFill"></image>
+            <view class="item-info">
+              <view class="info-row">
+                <text class="item-name">{{item.itemName}}</text>
+                <text class="item-location">{{item.locationArray[item.locationIndex]}}</text>
+              </view>
+              <view class="info-row">
+                <text class="expire-date">到期时间: {{item.endDateIndex}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </fui-swipe-action>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="empty">
+      <image class="new-todo" src="../../assets/nothing.png" />
+      <text class="title">暂无临期食品</text>
+    </view>
+  </block>
+
+  <fui-bottom-popup show="{{show}}" bindclose="closePopup">
+    <view class="fui-scroll__wrap">
+      <view class="fui-title fui-title__pb">{{currentData.itemName}}</view>
+      <scroll-view scroll-y class="fui-scroll__view">
+        <view class="detail-container">
+          <view class="detail-row">
+            <view class="detail-label">存放位置</view>
+            <view class="detail-value-click" bind:tap="viewImag" data-value="{{currentData.locationIndex}}">{{ currentData.locationArray[currentData.locationIndex]}}</view> 
+          </view>
+
+          <view class="detail-row">
+            <view class="detail-label">标签</view>
+            <view class="detail-value">{{ currentData.tagArray[currentData.tagIndex]}}</view>
+          </view>
+
+          <view class="detail-row">
+            <view class="detail-label">生产日期</view>
+            <view class="detail-value">{{ currentData.startDateIndex}}</view>
+          </view>
+
+          <view class="detail-row">
+            <view class="detail-label">到期日</view>
+            <view class="detail-value">{{ currentData.endDateIndex}}</view>
+          </view>
+
+          <view class="detail-row">
+            <view class="detail-label">物品数量</view>
+            <view class="detail-value">{{ currentData.totalNumber}}</view>
+          </view>
+
+          <view class="image-container">
+            <image src="{{currentData.imagePath}}" mode="aspectFit" class="detail-image"></image>
+          </view>
+        </view>
+        <button bind:tap="createQrcode" type="primary" data-value="{{currentData.id}}">生成二维码</button>
+      </scroll-view>
+      <view class="fui-icon__close" bindtap="closePopup">
+        <fui-icon name="close" size="{{48}}"></fui-icon>
+      </view>
+    </view>
+  </fui-bottom-popup>
+</view>

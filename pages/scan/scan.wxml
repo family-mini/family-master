@@ -1,0 +1,48 @@
+<view>
+  <view class="empty"  bind:tap="scanCode">
+      <image class="new-scan" src="../../assets/clickscan.jpeg" /> 
+      <text >点击扫码</text>
+    </view>
+  
+</view>
+<fui-bottom-popup show="{{show}}" bindclose="closePopup">
+    <view class="fui-scroll__wrap">
+      <view class="fui-title fui-title__pb ">{{currentData.itemName}}</view>
+      <scroll-view scroll-y class="fui-scroll__view">
+        <view class="detail-container">
+          <view class="detail-row">
+            <view class="detail-label">存放位置</view>
+            <view class="detail-value" bind:tap="viewImag" data-value="{{currentData.locationIndex}}">{{ currentData.locationArray[currentData.locationIndex]}}</view>
+          </view>
+
+          <view class="detail-row">
+            <view class="detail-label">标签</view>
+            <view class="detail-value">{{ currentData.tagArray[currentData.tagIndex]}}</view>
+          </view>
+
+          <view class="detail-row">
+            <view class="detail-label">生产日期</view>
+            <view class="detail-value">{{ currentData.startDateIndex}}</view>
+          </view>
+
+          <view class="detail-row">
+            <view class="detail-label">到期日</view>
+            <view class="detail-value">{{ currentData.endDateIndex}}</view>
+          </view>
+
+          <view class="detail-row">
+            <view class="detail-label">物品数量</view>
+            <view class="detail-value">{{ currentData.totalNumber}}</view>
+          </view>
+
+          <view class="image-container">
+            <image src="{{currentData.imagePath}}" mode="aspectFit"  data-value="{{currentData.imagePath}}"     class="detail-image"></image>
+          </view>
+        </view>
+        <button bind:tap="createQrcode" type="primary" data-value="{{currentData.id}}">生成二维码</button>
+      </scroll-view>
+      <view class="fui-icon__close" bindtap="closePopup">
+        <fui-icon name="close" size="{{48}}"></fui-icon>
+      </view>
+    </view>
+  </fui-bottom-popup>

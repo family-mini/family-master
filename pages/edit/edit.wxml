@@ -1,0 +1,75 @@
+<form bindsubmit="saveItem">
+  <view class="container">
+    <view class="form-container">
+      <label class="label">物品名称</label>
+      <view class="picker-item">{{itemName}}</view>
+    </view>
+
+    <view class="form-container">
+      <view class="label">存放位置</view>
+      <picker bindchange="bindCasPickerChange" value="{{locationIndex}}" range="{{locationArray}}">
+        <view class="picker-item">{{locationArray[locationIndex]}}</view>
+      </picker>
+    </view>
+    <view class="section {{replyLocation?'on':'off'}}">
+      <input name="otherLocation" placeholder="请输入存放位置" type="text"/>
+    </view>
+
+    <view class="form-container">
+      <view class="label">物品标签</view>
+      <picker bindchange="bindTagPickerChange" value="{{tagIndex}}" range="{{tagArray}}">
+        <view class="picker-item">{{tagArray[tagIndex]}}</view>
+      </picker>
+    </view>
+    <view class="section {{replyTag?'on':'off'}}">
+      <input name="otherTag" placeholder="请输入标签" type="text"/>
+    </view>
+
+    <view class="form-container">
+      <label class="label">生产日期</label>
+      <picker mode="date" name="startDateIndex" value="{{startDateIndex}}" bindchange="bindStartDateChange">
+        <view class="picker-item">{{startDateIndex || '请选择日期'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-container">
+      <label class="label">到期日期</label>
+      <picker mode="date" name="endDateIndex" value="{{endDateIndex}}" bindchange="bindCheckinDateChange">
+        <view class="picker-item">{{endDateIndex || '请选择日期'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-container">
+      <label class="label">提醒时间(天）</label>
+      <fui-input-number name="reminderTime" min="{{1}}" bindchange="changeReminder" height="100px" signColor="#FFB703"  value="{{reminderTime}}"></fui-input-number>
+    </view>
+
+    <view class="form-container">
+      <label class="label">物品数量</label>
+      <fui-input-number
+        name="totalNumber"
+        min="{{1}}"
+        bindchange="changeTotalNumber"
+        height="80rpx"
+        signColor="#FFB703"
+        value="{{totalNumber}}"
+      />
+    </view>
+
+    <view class="form-container">
+      <label class="label">上传图片</label>
+      <view class="upload-container">
+        <view class="upload-btn" bind:tap="handleChooseImage" wx:if="{{!imagePath}}">
+          <text class="plus-icon">+</text>
+        </view>
+
+        <view class="image-wrapper" wx:if="{{imagePath}}">
+          <image src="{{imagePath}}" class="uploadimage" mode="aspectFill"></image>
+          <view class="delete-btn" bind:tap="handleRemoveImage">×</view>
+        </view>
+      </view>
+    </view>
+
+    <button type="primary" form-type="submit">保存</button>
+  </view>
+</form>

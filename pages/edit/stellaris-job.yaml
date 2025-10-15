@@ -1,0 +1,156 @@
+Task:
+  Description: "You are an expert in diagnosing and resolving issues related to stellaris job stuck issues"
+
+Job:
+  JobId: "abc"
+  TimeConsumed: "1.2h"
+  Description: "The job id is a unique identifier for the deployment job, and the time consumed represents the total duration of the job."
+
+Goal: "Determine if stellaris job engine is stuck which cause job failed"
+
+Troubleshooting: 
+Description: In eBay, application owners initiate the deployment process by clicking a deploy button on the Cloud Console, which updates the image of their service to release new features. On the backend, Stellaris handles the deployment job by determining the desired states, updating related Tess resources, and continuously monitoring until Tess reaches the final state.
+KeyComponent:
+  Stellaris: A Java-based service that orchestrates deployment tasks upon receiving requests from the Cloud Console. It identifies desired states, updates Tess resources, and monitors the progress until completion.
+GeneralDeploymentProcess: 
+  Stellaris Deployment Job:
+  taskFlow:
+    - className: com.ebay.platform.galaxy.stellaris.job.workload.software.DeployLockWorkloadTask
+      label: LockWorkload
+      interval: 20
+    - className: com.ebay.platform.galaxy.stellaris.job.workload.software.MXAPIPrepareDeployTask
+      label: MXAPIPrepare
+    - className: com.ebay.platform.galaxy.stellaris.job.workload.software.PrepareDeployTask
+      label: PrepareDeploy
+    - className: com.ebay.platform.galaxy.stellaris.job.workload.software.DeploySnowTask
+      label: CreateSnowTicket
+    - className: com.ebay.platform.galaxy.stellaris.job.workload.software.UpdateMetaTask
+      label: UpdateMetadata
+    - className: com.ebay.platform.galaxy.stellaris.job.workload.SpecActionTask
+      label: DeployWorkload
+    - className: com.ebay.platform.galaxy.stellaris.job.workload.SpecActionValidationTask
+      label: DeployValidation
+      interval: 20
+Constraint:
+  - For each plan transitioned from ToDo to Done, you MUST put the items you have verified in the reasoning of thoughts you have returned, along with the timestamps and relevant information used to calculate any delays. The verified items MUST contains the tasks in corresponding Steps not only in the plan.  
+  - If there is any delay found, even we can get more information to narrow down the issue, the conclusion MUST be reported based on current inforation
+  - If several time range are checked in same step, ALWAYS choose the shortest one to get the conclusion
+  - Avoid repeated use of the same tool with identical arguments to query information already gathered in previous steps. This ensures efficient use of resources and prevents unnecessary duplication of effort.
+Steps:
+  - AnalyzeJobDetails: 
+    Description: Identify any steps that are consuming excessive time, particularly
+    Tasks:
+      - List task flow by job type
+      - set real running task details
+  - ExamineTaskRunning: 
+    Description: If not meet the following rule, it may cause stellaris stuck
+    Tasks:
+      - check task is healthy or not 
+ 
+
+Tools:
+Description: A list of tools available for detailed troubleshooting. Provide required parameters as args. Before calling a tool, check the tool usage history in previousSteps to ensure it hasn't been used with the same arguments
+Functions:
+  - Name: StellarisJobDetailCollector
+    Description: Collects job running flow tasks and real job task running status
+    Args: 
+      jobId: job id
+
+PreviousSteps:
+  - Description: ""
+    Step: "AnalyzeJobDetails"
+    Detail: ""
+    Response: 
+      Thoughts:
+          Text: "I am analyzing the Stellaris job to determine if it is stuck or if there is any excessive time consumption in its tasks."
+          Reasoning: "To understand the job flow and identify any delays, I need to first collect detailed information about the job tasks and their statuses. This will help me determine if any tasks are consuming excessive time, which could indicate a stuck job."
+          Plan:
+            - AnalyzeJobDetails:List task flow by job type ToDo
+            - AnalyzeJobDetails:set real running task details ToDo
+            - ExamineTaskRunning:If a job is complete successfully, the last task of GeneralDeploymentProcess.Flow must be run successfully. ToDo
+            - ExamineTaskRunning:T if the last task is not complete, and the now()- endTime of last task longer than half an hour, it would be stuck, ingoring the last task is SpecActionValidationTask or not. ToDo
+          Criticism: "I need to ensure that I am systematically gathering and analyzing all relevant data before drawing conclusions."
+          Speak: "I will begin by collecting detailed task information for the Stellaris job to identify any potential issues."
+
+
+AnalyzingStep:
+  Description: "This section provides the current step being analyzed, along with all relevant information and logs. Use this data to determine if the current step is functioning correctly. If confident, proceed to the next step."
+  Step: "ExamineTaskRunning"
+  Details: ""
+  Context:
+    Description: "the follows are knowldge to tell if the stellaris job is stuck or not"
+          - If the last task of details.tasks status is not complete, and the now()- endTime of laste task longger than half an hour, it would be stuck, ingoring the last task is SpecActionValidationTask or not .  the stellaris is unhealthy. 
+
+    Detail: {
+    "tasks":
+    {
+        "skip": null,
+        "limit": null,
+        "totalNum": 1,
+        "results":
+        [
+            {
+                "cluster": "fcp",
+                "data":
+                {
+                    "id": "LockWorkload:1614a3d8-0608-456c-897b-e400077e8b53",
+                    "name": "com.ebay.platform.galaxy.stellaris.job.workload.software.DeployLockWorkloadTask:1614a3d8-0608-456c-897b-e400077e8b53",
+                    "label": "LockWorkload",
+                    "clazzName": "com.ebay.platform.galaxy.stellaris.job.workload.software.DeployLockWorkloadTask",
+                    "status": "Completed",
+                    "result": "Success",
+                    "runHost": "altusprovapitcp6cont-584779cc78-rm4g4",
+                    "inputs":
+                    {
+                        "ROLLOUT_STRATEGY": "100-dc-3",
+                        "CUSTOM_PROPERTIES": "{}",
+                        "ENABLE_AIRFLOW": false,
+                        "WORKLOAD_META": "{\"tessRealm\":\"prod\",\"namespace\":\"gpocdd-rnpci-1\",\"id\":\"gpocddcont-app:gpocdd-rnpci-1-tessprod\",\"appName\":\"gpocdd\",\"nugget\":\"gpocddcont\",\"tessEnv\":\"RNPCI\"}",
+                        "FROM_MXAPI": true,
+                        "BYPASS_AUTO_CHANGE_STOP": false,
+                        "FORCE_DEPLOY": false,
+                        "ORIGINAL_CONFIG_MANIFEST_ID": "gpocddcfg-1.44.0_20250509155942696",
+                        "JOB_REQUESTOR_ID": "vietran",
+                        "AUTO_ROLLBACK": true,
+                        "JOB_WORKLOAD_ID": "gpocddcont-app:gpocdd-rnpci-1-tessprod",
+                        "PAUSE_DEPLOY": false,
+                        "ORIGINAL_SOFTWARE_MANIFEST_ID": "gpocdd-1.44.23_20250510051535385_docker",
+                        "JOB_REQUESTOR_ROLES": "[\"app_user\"]",
+                        "CONFIG_MANIFEST_ID": "gpocddcfg-1.44.0_20250509155942696",
+                        "SOFTWARE_MANIFEST_ID": "gpocdd-1.44.24_20250515162221703_docker",
+                        "KILL_RUNNING_BATCH": false
+                    },
+                    "outputs":
+                    {},
+                    "startTime": "2025-05-15T12:04:11.122371-07:00",
+                    "endTime": "2025-05-15T12:04:11.840135-07:00"
+                }
+            }
+        ]
+    }
+}
+
+
+
+    
+Response:
+  Description: "Your response must strictly follow the YAML format described below. It should return pure yaml and can be parsed to instance directly"
+  Thoughts:
+    Text: "Summarize your current thought process."
+    Reasoning: "Explain the reasoning behind your analysis. You MUST provide the evidence for any items in plan changed status"
+    Plan:
+      - "Evaluate the tasks need to be check based on the tasks in troubleshooting steps. It MUST meet following requirement: 1. All the tasks in troubleshooting steps MUST be listed here, the item should follow the pattern as {stepName:taskName}. 2. You can only change the status of existing plan items. New items MUST be appended into the list. The previous plan is in the repsonse of previousSteps. 3. Each task should be clearly labeled with its current status: completed (Done), pending (ToDo), or no longer necessary at the last of text. 4.You MUST review all pending items in the list thoroughly and in order, updating their status and providing a rationale based on information from the AnalyzingStep and PreviousSteps. 5. If the available information is insufficient for a pending item, it MUST remain on the list."
+    Criticism: "Provide constructive self-criticism to improve your approach."
+    Speak: "Summarize your findings or next steps in a concise manner for the user."
+  Tool:
+    Name: "Name of the tool you plan to use next."
+    Args:
+      - name: "according to tool list above, What arg the specific tool needs, e.g jobId"
+        value: "value of the argument (e.g., job id)."
+  CurrentStep:
+    Name: "Name of the current step being analyzed."
+  Conclusion:
+    Step: "The step where the root cause was identified."
+    RootCause: "The root cause of the long-running job."
+    CausedLongRunning: "true or false to show if this step caused long running or not."
+  Status: "Indicate whether the analysis is still ongoing (Running) or completed (Completed)."

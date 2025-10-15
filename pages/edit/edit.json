@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "修改物品信息",
+  "usingComponents" :{ 
+    "fui-input-number": "/components/firstui/fui-input-number/fui-input-number"
+  }
+}

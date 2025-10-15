@@ -1,0 +1,51 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/close/close",
+    "pages/due/due",
+    "pages/create/create",
+    "pages/edit/edit",
+    "pages/scan/scan",
+    "pages/qrcode/qrcode",
+    "pages/itemImage/itemImage",
+    "pages/location/location"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#00b0FF",
+    "navigationBarTitleText": "过期小管家",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#222",
+    "backgroundColor": "#f8f9fb",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "正常",
+        "iconPath": "assets/normal.png",
+        "selectedIconPath": "assets/normal-active.png"
+      },
+      {
+        "pagePath": "pages/close/close",
+        "text": "临期",
+        "iconPath": "assets/near-expire.png",
+        "selectedIconPath": "assets/near-expire-active.png"
+      },
+      {
+        "pagePath": "pages/due/due",
+        "text": "过期",
+        "iconPath": "assets/overdue.png",
+        "selectedIconPath": "assets/overdue-active.png"
+      },
+      {
+        "pagePath": "pages/scan/scan",
+        "text": "扫一扫",
+        "iconPath": "assets/settings-outline.png",
+        "selectedIconPath": "assets/settings-selected.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "未过期物品",
+  "usingComponents" :{
+    "fui-bottom-popup": "/components/firstui/fui-bottom-popup/fui-bottom-popup",
+    "fui-icon": "/components/firstui/fui-icon/fui-icon",
+    "fui-swipe-action": "/components/firstui/fui-swipe-action/fui-swipe-action"
+  }
+}

@@ -1,0 +1,134 @@
+/* pages/due/due.wxss */
+.container {
+  overflow-x: hidden;
+}
+
+.btn-view {
+  position: fixed;
+  right: 30rpx;
+  bottom: 50rpx;
+  z-index: 999;
+}
+.detail-value-click {
+  color: #333;
+  background-color: #3cc51f;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+.add-button {
+  width: 100rpx;
+  height: 100rpx;
+  background: #3cc51f;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.add-button:active {
+  transform: scale(0.95);
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.1);
+}
+
+.fui-scroll__wrap {
+  padding-top: 30rpx;
+  position: relative;
+}
+
+.fui-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  text-align: center;
+  padding-bottom: 24rpx;
+  color: #333;
+}
+
+.fui-icon__close {
+  position: absolute;
+  top: 24rpx;
+  left: 24rpx;
+}
+
+.detail-container {
+  padding: 0 24rpx 24rpx;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.detail-label {
+  color: #666;
+  font-size: 28rpx;
+}
+
+.detail-value {
+  color: #333;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.image-container {
+  margin-top: 30rpx;
+  display: flex;
+  justify-content: center;
+}
+
+.detail-image {
+  width: 400rpx;
+  height: 400rpx;
+  border-radius: 8rpx;
+}
+
+.item-container {
+  display: flex;
+  padding: 20rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  padding-bottom: 20rpx;
+}
+
+.item-image {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 8rpx;
+  margin-right: 20rpx;
+}
+
+.item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+}
+
+.item-name {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+  margin-right: 20rpx;
+}
+
+.item-location {
+  font-size: 26rpx;
+  color: #666;
+  background: #f5f5f5;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+}
+
+.expire-date {
+  font-size: 26rpx;
+  color: #999;
+}

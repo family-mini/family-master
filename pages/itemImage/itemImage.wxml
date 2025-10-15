@@ -1,0 +1,5 @@
+<view class="container-box">
+    <view class="img-box">
+        <image  mode="scaleToFill" src="{{imagePath}}"></image>
+    </view>
+</view>
